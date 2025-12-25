@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#0b1b3a" />
+<title>Evidenca 2026</title>
+
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+<style>
+:root{
+--bg:#071225;
+--panel:#0b1b3a;
+--panel2:#0f2a5f;
+--line:rgba(255,255,255,.10);
+--text:rgba(255,255,255,.92);
+--muted:rgba(255,255,255,.65);
+--accent:#4ea1ff;
+--btn:#163a7a;
+--btn2:#1d4aa0;
+--danger:#ff5b5b;
+--radius:14px;
+--shadow:0 10px 30px rgba(0,0,0,.35);
+--font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:var(--font);
+background: radial-gradient(1200px 600px at 20% 0%, #102a62 0%, var(--bg) 55%, #040915 100%);
+color:var(--text);
+padding:18px;
+}
+
+.wrap{max-width:1200px;margin:0 auto}
+.header{
+display:flex;align-items:center;gap:14px;
+padding:16px 16px;
+background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+border:1px solid var(--line);
+border-radius:var(--radius);
+box-shadow:var(--shadow);
+}
+.logo{
+width:42px;height:42px;border-radius:12px;
+background:linear-gradient(180deg,#1f5cff,#0c2a66);
+border:1px solid rgba(255,255,255,.18);
+display:flex;align-items:center;justify-content:center;
+font-weight:800;letter-spacing:.5px;
+}
+.title{display:flex;flex-direction:column;gap:2px}
+.title h1{margin:0;font-size:18px;letter-spacing:.6px}
+.title small{color:var(--muted)}
+
+.controls{
+margin-top:14px;
+display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+padding:12px 12px;
+background:rgba(255,255,255,.04);
+border:1px solid var(--line);
+border-radius:var(--radius);
+box-shadow:var(--shadow);
+}
+
+label{color:var(--muted);font-size:13px}
+select, button, input{
+font-family:inherit;
+border-radius:12px;
+border:1px solid rgba(255,255,255,.18);
+background:rgba(10,25,55,.65);
+color:var(--text);
+padding:10px 12px;
+outline:none;
+}
+select{min-width:160px}
+button{
+background:linear-gradient(180deg, var(--btn2), var(--btn));
+cursor:pointer;
+font-weight:700;
+}
+button:active{transform:translateY(1px)}
+.danger{
+background:linear-gradient(180deg, #ff6b6b, #d73c3c);
+border-color:rgba(255,255,255,.2);
+}
+
+.tableWrap{
+margin-top:14px;
+overflow:auto;
+border-radius:var(--radius);
+border:1px solid var(--line);
+box-shadow:var(--shadow);
+background:rgba(255,255,255,.03);
+}
+
+table{
+width:100%;
+border-collapse:separate;
+border-spacing:0;
+min-width:1050px;
+}
+thead th{
+position:sticky; top:0;
+background:linear-gradient(180deg, rgba(78,161,255,.22), rgba(78,161,255,.10));
+backdrop-filter: blur(6px);
+border-bottom:1px solid var(--line);
+padding:12px 10px;
+text-align:left;
+font-size:13px;
+color:rgba(255,255,255,.9);
+white-space:nowrap;
+}
+tbody td{
+border-bottom:1px solid rgba(255,255,255,.06);
+padding:10px;
+vertical-align:middle;
+white-space:nowrap;
+}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.dateCell{color:rgba(255,255,255,.88); font-weight:700}
+.center{text-align:center}
+.num{
+width:92px;
+text-align:center;
+font-weight:800;
+background:rgba(255,255,255,.05);
+}
+.textIn{
+width:220px;
+background:rgba(255,255,255,.05);
+}
+.statusSel{min-width:210px;font-weight:800}
+
+/* status colors */
+.st-Pune { --st:#1fbf75; }
+.st-PushimJavor{ --st:#6aa9ff; }
+.st-PushimVjetor{ --st:#ffd166; --txt:#1b1200;}
+.st-PushimKompenzim{ --st:#b388ff; }
+.st-PushimMjeksor{ --st:#ff6b6b; }
+.st-DiteLire { --st:#4dd4c6; }
+.st-PlanOperativ{ --st:#ff9f43; }
+
+.statusPill{
+border:1px solid rgba(255,255,255,.18);
+background:rgba(255,255,255,.05);
+border-radius:12px;
+padding:8px 10px;
+display:inline-flex;
+align-items:center;
+gap:8px;
+width:100%;
+}
+.dot{
+width:10px;height:10px;border-radius:50%;
+background:var(--st);
+box-shadow:0 0 0 3px rgba(0,0,0,.15);
+}
+.statusSel{
+border:none;
+background:transparent;
+padding:0;
+width:100%;
+font-weight:800;
+color:var(--txt, var(--text));
+}
+
+tfoot td{
+background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+border-top:1px solid var(--line);
+padding:12px 10px;
+}
+.totalLabel{
+font-weight:900;
+letter-spacing:.6px;
+color:rgba(255,255,255,.95);
+}
+.totalNum{
+text-align:center; /* qendra */
+font-weight:950; /* theksim */
+font-size:16px;
+color:#ffffff;
+background:rgba(78,161,255,.12);
+border:1px solid rgba(78,161,255,.25);
+border-radius:12px;
+padding:10px 8px;
+}
+
+.hint{margin-top:10px;color:var(--muted);font-size:13px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="header">
+<div class="logo">PK</div>
+<div class="title">
+<h1>EVIDENCA 2026</h1>
+<small>Daily Log (offline / PWA)</small>
+</div>
+</div>
+
+<div class="controls">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="monthSelect">Muaji</label>
+<select id="monthSelect"></select>
+</div>
+
+<button id="resetMonthBtn" class="danger">Reset muaji</button>
+<button id="exportBtn">Export CSV</button>
+</div>
+
+<div class="tableWrap">
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Status</th>
+<th>Njësia</th>
+<th class="center">Raste</th>
+<th class="center">Shënime zyrtare</th>
+<th class="center">Raporte polici</th>
+<th class="center">Tiketa trafiku</th>
+<th class="center">Informata inteligjente</th>
+</tr>
+</thead>
+
+<tbody id="tbody"></tbody>
+
+<tfoot>
+<tr>
+<td class="totalLabel" colspan="3">TOTAL (muaji i zgjedhur)</td>
+<td class="totalNum" id="t_raste">0</td>
+<td class="totalNum" id="t_shenime">0</td>
+<td class="totalNum" id="t_raporte">0</td>
+<td class="totalNum" id="t_tiketa">0</td>
+<td class="totalNum" id="t_info">0</td>
+</tr>
+</tfoot>
+</table>
+</div>
+
+<div class="hint">
+Tip (iPhone): Safari → Share → <b>Add to Home Screen</b>.
+</div>
+</div>
+
+<script>
+/***********************
+* CONFIG
+***********************/
+const YEAR = 2026;
+const STORAGE_KEY = "evidenca_2026_v2";
+
+const STATUS = [
+{ value:"Pune", label:"Pune", cls:"st-Pune" },
+{ value:"Pushim Javor", label:"Pushim Javor", cls:"st-PushimJavor" },
+{ value:"Pushim Vjetor", label:"Pushim Vjetor", cls:"st-PushimVjetor" },
+{ value:"Pushim me kompenzim", label:"Pushim me kompenzim", cls:"st-PushimKompenzim" },
+{ value:"Pushim Mjeksor", label:"Pushim Mjeksor", cls:"st-PushimMjeksor" },
+{ value:"Dite e lire", label:"Dite e lire", cls:"st-DiteLire" },
+{ value:"Plan Operativ", label:"Plan Operativ", cls:"st-PlanOperativ" },
+];
+
+const MONTHS = [
+"Janar","Shkurt","Mars","Prill","Maj","Qershor",
+"Korrik","Gusht","Shtator","Tetor","Nëntor","Dhjetor"
+];
+
+const monthSelect = document.getElementById("monthSelect");
+const tbody = document.getElementById("tbody");
+const resetMonthBtn = document.getElementById("resetMonthBtn");
+const exportBtn = document.getElementById("exportBtn");
+
+const t_raste = document.getElementById("t_raste");
+const t_shenime = document.getElementById("t_shenime");
+const t_raporte = document.getElementById("t_raporte");
+const t_tiketa = document.getElementById("t_tiketa");
+const t_info = document.getElementById("t_info");
+
+/***********************
+* HELPERS
+***********************/
+const pad2 = (n) => String(n).padStart(2,"0");
+
+function toEUDate(d){
+return `${pad2(d.getDate())}.${pad2(d.getMonth()+1)}.${d.getFullYear()}`;
+}
+
+function isoKey(d){
+return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+
+function isWeekend(d){
+const day = d.getDay(); // 0 Sun, 6 Sat
+return day === 0 || day === 6;
+}
+
+function loadDB(){
+try{
+const raw = localStorage.getItem(STORAGE_KEY);
+if(!raw) return {};
+return JSON.parse(raw);
+}catch(e){
+return {};
+}
+}
+
+function saveDB(db){
+localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+}
+
+function ensureDay(db, key, d){
+if(!db[key]){
+db[key] = {
+dateEU: toEUDate(d),
+status: isWeekend(d) ? "Pushim Javor" : "Pune",
+njesia: "",
+raste: 0,
+shenime: 0,
+raporte: 0,
+tiketa: 0,
+info: 0,
+};
+}
+}
+
+function statusMeta(value){
+return STATUS.find(s => s.value === value) || STATUS[0];
+}
+
+function buildMonthDays(year, monthIndex){
+const days = [];
+const start = new Date(year, monthIndex, 1);
+const end = new Date(year, monthIndex + 1, 0); // last day
+for(let day=1; day<=end.getDate(); day++){
+days.push(new Date(year, monthIndex, day));
+}
+return days;
+}
+
+/***********************
+* RENDER
+***********************/
+function fillMonthSelect(){
+monthSelect.innerHTML = "";
+MONTHS.forEach((m, i) => {
+const opt = document.createElement("option");
+opt.value = String(i);
+opt.textContent = m;
+monthSelect.appendChild(opt);
+});
+// default: current month if it's 2026, else Janar
+monthSelect.value = "0";
+}
+
+function render(){
+const db = loadDB();
+const m = Number(monthSelect.value);
+const days = buildMonthDays(YEAR, m);
+
+// ensure all days exist in db
+days.forEach(d => ensureDay(db, isoKey(d), d));
+saveDB(db);
+
+tbody.innerHTML = "";
+
+let sum = { raste:0, shenime:0, raporte:0, tiketa:0, info:0 };
+
+for(const d of days){
+const key = isoKey(d);
+const rowData = db[key];
+
+// totals
+sum.raste += Number(rowData.raste || 0);
+sum.shenime += Number(rowData.shenime || 0);
+sum.raporte += Number(rowData.raporte || 0);
+sum.tiketa += Number(rowData.tiketa || 0);
+sum.info += Number(rowData.info || 0);
+
+const tr = document.createElement("tr");
+
+// Date
+const tdDate = document.createElement("td");
+tdDate.className = "dateCell";
+tdDate.textContent = rowData.dateEU;
+tr.appendChild(tdDate);
+
+// Status (never hides anything)
+const tdStatus = document.createElement("td");
+const pill = document.createElement("div");
+const meta = statusMeta(rowData.status);
+pill.className = `statusPill ${meta.cls}`;
+
+const dot = document.createElement("span");
+dot.className = "dot";
+
+const sel = document.createElement("select");
+sel.className = "statusSel";
+STATUS.forEach(s=>{
+const o = document.createElement("option");
+o.value = s.value;
+o.textContent = s.label;
+if(s.value === rowData.status) o.selected = true;
+sel.appendChild(o);
+});
+
+sel.addEventListener("change", ()=>{
+const db2 = loadDB();
+db2[key].status = sel.value;
+saveDB(db2);
+render(); // refresh colors + totals
+});
+
+pill.appendChild(dot);
+pill.appendChild(sel);
+tdStatus.appendChild(pill);
+tr.appendChild(tdStatus);
+
+// Njesia
+const tdNjesia = document.createElement("td");
+const inN = document.createElement("input");
+inN.className = "textIn";
+inN.placeholder = "p.sh. Njësia...";
+inN.value = rowData.njesia || "";
+inN.addEventListener("input", ()=>{
+const db2 = loadDB();
+db2[key].njesia = inN.value;
+saveDB(db2);
+});
+tdNjesia.appendChild(inN);
+tr.appendChild(tdNjesia);
+
+// number inputs helper
+function numCell(field){
+const td = document.createElement("td");
+td.className = "center";
+const inp = document.createElement("input");
+inp.type = "number";
+inp.min = "0";
+inp.step = "1";
+inp.className = "num";
+inp.value = Number(rowData[field] || 0);
+inp.addEventListener("input", ()=>{
+const db2 = loadDB();
+db2[key][field] = Math.max(0, Number(inp.value || 0));
+saveDB(db2);
+// update totals quickly
+renderTotalsOnly();
+});
+td.appendChild(inp);
+return td;
+}
+
+tr.appendChild(numCell("raste"));
+tr.appendChild(numCell("shenime"));
+tr.appendChild(numCell("raporte"));
+tr.appendChild(numCell("tiketa"));
+tr.appendChild(numCell("info"));
+
+tbody.appendChild(tr);
+}
+
+// totals
+t_raste.textContent = sum.raste;
+t_shenime.textContent = sum.shenime;
+t_raporte.textContent = sum.raporte;
+t_tiketa.textContent = sum.tiketa;
+t_info.textContent = sum.info;
+}
+
+function renderTotalsOnly(){
+const db = loadDB();
+const m = Number(monthSelect.value);
+const days = buildMonthDays(YEAR, m);
+
+let sum = { raste:0, shenime:0, raporte:0, tiketa:0, info:0 };
+for(const d of days){
+const row = db[isoKey(d)];
+if(!row) continue;
+sum.raste += Number(row.raste || 0);
+sum.shenime += Number(row.shenime || 0);
+sum.raporte += Number(row.raporte || 0);
+sum.tiketa += Number(row.tiketa || 0);
+sum.info += Number(row.info || 0);
+}
+t_raste.textContent = sum.raste;
+t_shenime.textContent = sum.shenime;
+t_raporte.textContent = sum.raporte;
+t_tiketa.textContent = sum.tiketa;
+t_info.textContent = sum.info;
+}
+
+/***********************
+* ACTIONS
+***********************/
+monthSelect.addEventListener("change", render);
+
+resetMonthBtn.addEventListener("click", ()=>{
+if(!confirm("Me e fshi krejt evidencën për këtë muaj?")) return;
+const db = loadDB();
+const m = Number(monthSelect.value);
+const days = buildMonthDays(YEAR, m);
+for(const d of days){
+delete db[isoKey(d)];
+}
+saveDB(db);
+render();
+});
+
+exportBtn.addEventListener("click", ()=>{
+const db = loadDB();
+const m = Number(monthSelect.value);
+const days = buildMonthDays(YEAR, m);
+
+const header = [
+"Data","Status","Njesia","Raste","Shenime zyrtare","Raporte polici","Tiketa trafiku","Informata inteligjente"
+];
+
+const lines = [header.join(",")];
+
+for(const d of days){
+const row = db[isoKey(d)];
+if(!row) continue;
+const vals = [
+row.dateEU,
+row.status,
+(row.njesia || "").replaceAll('"','""'),
+row.raste || 0,
+row.shenime || 0,
+row.raporte || 0,
+row.tiketa || 0,
+row.info || 0
+];
+// quote text fields
+const csv = [
+`"${vals[0]}"`,
+`"${vals[1]}"`,
+`"${vals[2]}"`,
+vals[3],vals[4],vals[5],vals[6],vals[7]
+].join(",");
+lines.push(csv);
+}
+
+const blob = new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8"});
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = `Evidenca_${MONTHS[m]}_${YEAR}.csv`;
+document.body.appendChild(a);
+a.click();
+a.remove();
+URL.revokeObjectURL(url);
+});
+
+/***********************
+* PWA (offline)
+***********************/
+if("serviceWorker" in navigator){
+window.addEventListener("load", ()=>{
+navigator.serviceWorker.register("./sw.js").catch(()=>{});
+});
+}
+
+/***********************
+* INIT
+***********************/
+fillMonthSelect();
+render();
+</script>
+</body>
+</html>
